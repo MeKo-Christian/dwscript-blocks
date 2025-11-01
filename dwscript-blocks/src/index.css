@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Layout constants */
+    --header-height: 72px;
+    --palette-width: 280px;
+    
+    /* Glassmorphism effects */
+    --blur-standard: blur(20px) saturate(150%);
+    --blur-emphasized: blur(40px) saturate(150%);
+    --blur-subtle: blur(10px) saturate(160%);
+  }
+  
+  body {
+    @apply font-sans;
+    background: linear-gradient(135deg, #E8EAF0 0%, #F4F5F9 50%, #FAFBFF 100%);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* Glass panel base */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+  }
+  
+  .glass-panel-emphasized {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+  
+  .glass-panel-subtle {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  
+  /* Block base styles */
+  .block-base {
+    @apply rounded-md px-3 py-2 font-medium text-sm text-white shadow-md;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    cursor: grab;
+    transition: all 150ms ease-out;
+  }
+  
+  .block-base:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .block-base:active {
+    cursor: grabbing;
+    opacity: 0.8;
+  }
+  
+  /* Grid pattern for canvas */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+  
+  /* Syntax highlighting base */
+  .syntax-highlight {
+    @apply font-code text-code leading-relaxed;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 300ms ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  /* Backdrop filter fallback */
+  @supports not (backdrop-filter: blur(10px)) {
+    .glass-panel,
+    .glass-panel-emphasized,
+    .glass-panel-subtle {
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+}
